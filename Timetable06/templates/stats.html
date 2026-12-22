@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}{% include 'menu.html' %}
+<div class="between lead"><h1>Нагрузка за неделю</h1><a class="btn" href="/stats/week.csv?date={{ start|date:'Y-m-d' }}">Скачать CSV</a></div>
+<div class="row menu"><a href="?date={{ prev|date:'Y-m-d' }}">← Назад</a>С {{ start }} <a href="?date={{ next|date:'Y-m-d' }}">Вперёд →</a></div>
+<div class="cards"><section class="panel">Пар<h1>{{ totals.n }}</h1></section><section class="panel">Преподавателей<h1>{{ totals.teachers }}</h1></section><section class="panel">Групп<h1>{{ totals.groups }}</h1></section></div>
+<div class="panel scroll"><table><tr><th>Преподаватель</th><th>Пар</th><th>Групп</th><th>Лабораторных</th></tr>{% for t in teachers %}<tr><td>{{ t.teacher__first_name }} {{ t.teacher__last_name }}</td><td>{{ t.n }}</td><td>{{ t.groups }}</td><td>{{ t.labs }}</td></tr>{% endfor %}</table>
+<h2>Загрузка аудиторий</h2>{% for room in rooms %}<p>Ауд. {{ room.room__name }}　<progress value="{{ room.n }}" max="36"></progress>　{{ room.n }} из 36 пар</p>{% endfor %}Свободных мест суммарно по всем занятиям — {{ totals.spare }}</div>{% endblock %}

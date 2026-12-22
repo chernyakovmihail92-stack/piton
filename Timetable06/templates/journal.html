@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}{% include 'menu.html' %}<h1>Журнал операций</h1>
+{% for e in page %}<a class="panel row" href="{% url 'event' e.pk %}"><b>{{ e.action }} · {{ e.subject }}</b><span>{{ e.actor }} · {{ e.created|date:'d.m.Y H:i' }} →</span></a>{% empty %}Нет операций{% endfor %}{% include 'pages.html' %}{% endblock %}

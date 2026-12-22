@@ -1,0 +1,5 @@
+<div class="row menu"><a href="/cabinet/">Кабинет</a><a href="/profile/">Профиль</a><a href="/notices/">Уведомления</a>
+{% if user.planner or user.teacher %}<a href="/moves/">Переносы</a>{% endif %}
+{% if user.planner %}<a href="/stats/">Статистика</a><a href="/journal/">Журнал</a>{% endif %}
+{% if user.is_staff %}<a href="/admin/">Администрирование</a>{% endif %}
+<form method="post" action="/logout/">{% csrf_token %}<button class="danger">Выйти</button></form></div>

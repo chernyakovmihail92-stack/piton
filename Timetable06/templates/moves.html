@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}{% include 'menu.html' %}<h1>Заявки на перенос</h1>
+{% for r in page %}<div class="panel"><div class="between"><h2>№{{ r.pk }} · {{ r.lesson.subject }}</h2><b>{{ r.get_status_display }}</b></div>
+<p>{{ r.author }} · {{ r.lesson.group }}</p>
+{% if r.status == 'new' %}<p>Сейчас　{{ r.lesson.date }} · {{ r.lesson.get_slot_display }} · ауд. {{ r.lesson.room }}</p>{% endif %}
+<p>Запрошено　{{ r.date }} · {{ r.get_slot_display }} · ауд. {{ r.room }}</p>
+<p>{{ r.reason }}</p>{% if r.reply %}<p>Ответ диспетчера · {{ r.reply }}</p>{% endif %}
+{% if r.status == 'new' %}<div class="row">{% if user.planner %}
+<form method="post" action="{% url 'resolve' r.pk 'approve' %}">{% csrf_token %}<button class="btn">Согласовать</button></form>
+<form method="post" class="row" action="{% url 'resolve' r.pk 'reject' %}">{% csrf_token %}<input name="reply" placeholder="Причина отказа" required minlength="5" maxlength="240"><button class="danger">Отклонить</button></form>
+{% else %}<form method="post" action="{% url 'resolve' r.pk 'withdraw' %}">{% csrf_token %}<button class="danger">Отозвать</button></form>{% endif %}</div>{% endif %}</div>{% empty %}Заявок нет{% endfor %}{% include 'pages.html' %}{% endblock %}

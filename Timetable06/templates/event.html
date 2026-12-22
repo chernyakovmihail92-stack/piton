@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}{% include 'menu.html' %}<a href="{% url 'journal' %}">← Журнал операций</a><h1>{{ event.action }}</h1><p>{{ event.subject }} · {{ event.actor }} · {{ event.created }} </p>
+<div class="split"><div class="panel"><h2>До</h2>{% for k,v in event.before.items %}<p><b>{{ k }}</b> · {{ v }}</p>{% empty %}Новый объект{% endfor %}</div>
+<div class="panel"><h2>После</h2>{% for k,v in event.after.items %}<p><b>{{ k }}</b> · {{ v }}</p>{% empty %}Объект удалён{% endfor %}</div></div>{% endblock %}

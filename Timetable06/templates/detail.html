@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}<section class="panel narrow">
+<a href="/?date={{ lesson.date|date:'Y-m-d' }}&group={{ lesson.group_id }}">← Неделя группы</a>
+<h1>{{ lesson.subject }}</h1><small class="{{ lesson.kind }}">{{ lesson.get_kind_display }}</small>
+<p>{{ lesson.date|date:"l, j E Y" }} · {{ lesson.get_slot_display }}</p>
+<p>Преподаватель　<a href="/?teacher={{ lesson.teacher_id }}&date={{ lesson.date|date:'Y-m-d' }}">{{ lesson.teacher }}</a></p>
+<p>Группа　<b>{{ lesson.group }}</b> · аудитория <b>{{ lesson.room }}</b></p>
+<p>{{ lesson.subject.description }}</p><p>{{ lesson.note }}</p>
+{% if user.planner %}<p>{{ lesson.get_status_display }}</p><div class="row">
+{% if lesson.status == 'draft' %}<a class="outline" href="{% url 'edit' lesson.pk %}">Изменить</a>
+<form method="post" action="{% url 'transition' lesson.pk 'publish' %}">{% csrf_token %}<button class="btn">Опубликовать</button></form>
+<form method="post" action="{% url 'transition' lesson.pk 'delete' %}" onsubmit="return confirm('Удалить черновик?')">{% csrf_token %}<button class="danger">Удалить</button></form>
+{% elif lesson.status == 'live' %}<form method="post" action="{% url 'transition' lesson.pk 'cancel' %}" onsubmit="return confirm('Отменить занятие?')">{% csrf_token %}<button class="danger">Отменить занятие</button></form>{% endif %}</div>{% endif %}
+{% if user == lesson.teacher or user.planner %}{% if pending %}<p><a href="{% url 'moves' %}">Есть заявка на перенос →</a></p>
+{% elif user == lesson.teacher %}<a class="btn" href="{% url 'propose' lesson.pk %}">Запросить перенос</a>{% endif %}{% endif %}
+</section>{% endblock %}

@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}{% include 'menu.html' %}<div class="between lead"><h1>Уведомления</h1><form method="post">{% csrf_token %}<button class="btn">Прочитать все</button></form></div>
+{% for n in page %}<div class="panel">{% if not n.read %}<b>Новое · </b>{% endif %}{{ n.created|date:"d.m.Y H:i" }}<p>{{ n.message }}</p></div>{% empty %}Нет уведомлений{% endfor %}{% include 'pages.html' %}{% endblock %}

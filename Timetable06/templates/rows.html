@@ -1,0 +1,4 @@
+{% for l in page %}<a class="panel entry" href="{% url 'detail' l.pk %}"><div>{{ l.date|date:"D, d.m.Y" }}<br><b>{{ l.get_slot_display }}</b></div>
+<div><small class="{{ l.kind }}">{{ l.get_kind_display }}</small><h3>{{ l.subject }}</h3></div>
+<div>{{ l.teacher }}<br>{{ l.group }} · ауд. {{ l.room }}</div>
+{% if user.planner %}<b>{{ l.get_status_display }}</b>{% endif %}<svg><use href="#right"/></svg></a>{% empty %}<p class="panel">Занятий нет.</p>{% endfor %}{% include 'pages.html' %}

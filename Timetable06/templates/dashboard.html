@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Кабинет{% endblock %}{% block content %}
+{% include 'menu.html' %}<div class="between lead"><div class="row">{% if user.avatar %}<img class="avatar" src="{{ user.avatar.url }}" alt="">{% endif %}<div><h1>{{ user }}</h1>{{ user.get_role_display }}{% if user.group %} · {{ user.group }}{% endif %}</div></div>
+{% if user.planner %}<a class="btn" href="/lessons/add/">+ Новое занятие</a>{% else %}<a class="btn" href="/">Моя неделя</a>{% endif %}</div>
+<div class="row">{% for g in user.favorites.all %}<a class="outline" href="/?group={{ g.pk }}">★ {{ g }}</a>{% endfor %}</div>
+{% if user.planner %}<div class="row menu"><a href="/cabinet/">Все занятия</a>{% for k,v in statuses %}<a href="?status={{ k }}">{{ v }}</a>{% endfor %}</div>{% else %}<h2>Ближайшие занятия</h2>{% endif %}
+{% include 'rows.html' %}{% endblock %}

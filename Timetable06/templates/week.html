@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block content %}
+<div class="between lead"><div class="row"><h1>Расписание</h1>{% if group %}<b class="group">{{ group }}</b>{% if user.is_authenticated %}<form method="post" action="{% url 'subscribe' group.pk %}">{% csrf_token %}<button title="Избранные группы" aria-label="Избранные группы"><svg {% if subscribed %}class="gold"{% endif %}><use href="#star"/></svg></button></form>{% endif %}{% endif %}</div>
+<div class="switch"><a {% if not listing %}class="selected"{% endif %} href="{% querystring view='week' page=None %}"><svg><use href="#cal"/></svg>Неделя</a><a {% if listing %}class="selected"{% endif %} href="{% querystring view='list' page=None %}"><svg><use href="#list"/></svg>Список</a></div></div>
+<form method="get" class="filters">
+<input type="hidden" name="date" value="{{ start|date:'Y-m-d' }}"><input type="hidden" name="view" value="{% if listing %}list{% else %}week{% endif %}">
+{% for field in form %}<label>{{ field.label }}{{ field }}</label>{% endfor %}
+<button class="btn" aria-label="Найти"><svg><use href="#search"/></svg>Найти</button>
+</form>
+{% if form.errors %}<p class="notice error">Проверьте параметры. <a href="/">Сбросить</a></p>{% endif %}
+<div class="between range"><div class="row">
+<div class="arrows"><a aria-label="Назад" href="{% querystring date=prev|date:'Y-m-d' page=None %}"><svg><use href="#left"/></svg></a><a aria-label="Вперёд" href="{% querystring date=next|date:'Y-m-d' page=None %}"><svg><use href="#right"/></svg></a></div>
+<h2>{{ start|date:"j" }}{% if start.month != end.month %} {{ start|date:"E" }}{% endif %} – {{ end|date:"j E Y" }}</h2>
+<a class="outline" href="{% querystring date=None page=None %}">Сегодня</a></div>
+<div class="row legend"><span class="lecture">Лекция</span><span class="practice">Практика</span><span class="lab">Лабораторная</span><span class="seminar">Семинар</span></div></div>
+{% if not count %}<div class="panel"><h2>Занятий на этой неделе нет</h2><p>Попробуйте другую дату или измените фильтры.</p>{% if last_match %}<a class="btn" href="{% querystring date=last_match|date:'Y-m-d' page=None %}">К неделе с занятиями · {{ last_match|date:'d.m.Y' }}</a>{% else %}<a href="/">Сбросить фильтры</a>{% endif %}</div>
+{% elif listing %}{% include 'rows.html' %}
+{% else %}<div class="calendar">
+<div class="line days"><div class="clock"><svg><use href="#time"/></svg></div>
+{% for day in days %}<div class="{% if day == today %}current{% endif %}">{{ day|date:"D"|capfirst }} <b>{{ day|date:"j" }}</b></div>{% endfor %}</div>
+{% for number,times,cells in grid %}<div class="line">
+<div class="times"><b>{{ times.0 }}</b><span>{{ times.1 }}</span></div>
+{% for cell in cells %}<div class="cell">
+{% for l in cell %}<a class="lesson {{ l.kind }}" href="{% url 'detail' l.pk %}">
+<small>{{ l.get_kind_display }}</small><strong>{{ l.subject }}</strong>
+<span>{{ l.teacher.short }}{% if not group %} · {{ l.group }}{% endif %}</span><span><svg><use href="#pin"/></svg> {{ l.room }}</span></a>{% endfor %}</div>{% endfor %}
+</div>{% endfor %}</div>
+{% endif %}{% endblock %}

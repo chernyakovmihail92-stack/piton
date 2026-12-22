@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Расписание занятий{% endblock %} · Пара</title>
+<link rel="stylesheet" href="{% static 'site.css' %}"></head>
+<body><svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="cal" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><path d="M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M3 17h18l-2-4V9a7 7 0 0 0-14 0v4zM10 21h4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></symbol></svg>
+<header><nav class="wrap">
+<a class="logo" href="/"><svg width="37" height="37" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#087965"/><path stroke="white" fill="none" stroke-width="3.5" stroke-linejoin="round" d="M8 25l4-15h16l-4 15M18 10l-4 15"/></svg>Пара</a>
+<div class="links"><a {% if request.path == '/' %}class="on"{% endif %} href="/">Расписание</a>
+<a href="/directory/groups/">Группы</a><a href="/directory/teachers/">Преподаватели</a>
+<a href="/directory/subjects/">Дисциплины</a><a href="/directory/rooms/">Аудитории</a></div>
+<div class="row">{% if user.is_authenticated %}
+<a href="{% url 'notices' %}" aria-label="Уведомления"><svg><use href="#bell"/></svg></a>
+<a class="btn" href="{% url 'dashboard' %}">{{ user.username }}</a>
+{% else %}<a class="btn" href="{% url 'login' %}"><svg><use href="#user"/></svg>Войти</a>{% endif %}</div>
+</nav></header>
+<main class="wrap">
+{% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap">Пара · Учебное расписание　 /　 Время московское</footer></body></html>
